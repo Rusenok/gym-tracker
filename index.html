@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0f1115" />
-    <link rel="manifest" href="manifest.json" />
+  <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="icon.png" />
-
   <title>Трекер тренувань</title>
   <style>
     :root {
@@ -147,6 +146,22 @@
       font-size: 15px;
       font-weight: 600;
       margin: 0 0 10px 0;
+    }
+
+    .ex-select {
+      width: 100%;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .ex-select:focus {
+      border-color: var(--accent);
     }
 
     .set-row {
@@ -327,8 +342,8 @@
       <button class="btn-ghost" id="toggleHistoryBtn">Історія</button>
     </div>
     <div class="program-switch" id="programSwitch">
-      <button class="prog-btn" data-prog="p5" onclick="selectProgram('p5')">5 днів (Спеціалізація)</button>
-      <button class="prog-btn" data-prog="p4" onclick="selectProgram('p4')">4 дні (Верх / Низ)</button>
+      <button class="prog-btn" data-prog="p5" onclick="selectProgram('p5')">5 днів</button>
+      <button class="prog-btn" data-prog="p4" onclick="selectProgram('p4')">4 дні</button>
     </div>
     <div class="tabs" id="dayTabs"></div>
   </header>
@@ -345,6 +360,8 @@
   </div>
 
 <script>
+  const BASE_CHOICES = ["Присідання", "Жим лежачи", "Румунська тяга"];
+
   const PROGRAMS = {
     p5: {
       label: "5 днів",
@@ -352,51 +369,58 @@
         {
           id: "p5_mon",
           short: "Пн",
-          title: "Понеділок — Верх (Силовий + Руки А)",
+          title: "Понеділок",
           exercises: [
             { name: "Вертикальна тяга", sets: 3 },
-            { name: "Жим гантелей під кутом (верх грудей)", sets: 3 },
+            { name: "Жим гантелей під кутом", sets: 3 },
             { name: "Тяга штанги в нахилі", sets: 3 },
             { name: "Зведення на груди в метелику", sets: 3 },
             { name: "Пуловер", sets: 3 },
-            { name: "Лавка Скотта (біцепс)", sets: 3 },
-            { name: "Тріцепс у кросовері", sets: 3 }
+            { name: "Лавка Скотта", sets: 3 },
+            { name: "Тріцепс у кросовері", sets: 3 },
+            { name: "Біцепс стоячи штангою", sets: 3 },
+            { name: "Французький жим", sets: 3 }
           ]
         },
         {
           id: "p5_tue",
           short: "Вт",
-          title: "Вівторок — Ноги А + Середні дельти",
+          title: "Вівторок",
           exercises: [
-            { name: "Присідання", sets: 3 },
-            { name: "Передня поверхня стегна (розгинання)", sets: 3 },
-            { name: "Задня поверхня стегна (згинання)", sets: 3 },
-            { name: "Махи гантелями в сторони", sets: 4 },
-            { name: "Відведення на середні дельти в кросовері", sets: 3 }
+            { choices: BASE_CHOICES, sets: 3 },
+            { name: "Передня поверхня стегна", sets: 3 },
+            { name: "Задня поверхня стегна", sets: 3 },
+            { name: "Махи гантелей в сторони", sets: 4 },
+            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3 },
+            { name: "Пек-дек", sets: 3 },
+            { name: "Відведення на середні дельти в кросовері", sets: 4 },
+            { name: "Прес", sets: 3 }
           ]
         },
         {
           id: "p5_thu",
           short: "Чт",
-          title: "Четвер — Верх (Повторення + Руки Б)",
+          title: "Четвер",
           exercises: [
             { name: "Вертикальна тяга", sets: 3 },
-            { name: "Жим гантелей під кутом (верх грудей)", sets: 3 },
+            { name: "Жим гантелей під кутом", sets: 3 },
             { name: "Тяга штанги в нахилі", sets: 3 },
             { name: "Зведення на груди в метелику", sets: 3 },
             { name: "Пуловер", sets: 3 },
-            { name: "Підйом штанги на біцепс стоячи", sets: 3 },
+            { name: "Лавка Скотта", sets: 3 },
+            { name: "Тріцепс у кросовері", sets: 3 },
+            { name: "Біцепс стоячи штангою", sets: 3 },
             { name: "Французький жим", sets: 3 }
           ]
         },
         {
           id: "p5_fri",
           short: "Пт",
-          title: "П'ятниця — Ноги Б",
+          title: "П'ятниця",
           exercises: [
             { name: "Жим ногами", sets: 3 },
-            { name: "Передня поверхня стегна (розгинання)", sets: 3 },
-            { name: "Задня поверхня стегна (згинання)", sets: 3 },
+            { name: "Передня поверхня стегна", sets: 3 },
+            { name: "Задня поверхня стегна", sets: 3 },
             { name: "Внутрішня поверхня стегна", sets: 3 },
             { name: "Зовнішня поверхня стегна", sets: 3 }
           ]
@@ -404,12 +428,12 @@
         {
           id: "p5_sat",
           short: "Сб",
-          title: "Субота — Плечі + Верх грудей + Прес",
+          title: "Субота",
           exercises: [
-            { name: "Жим гантелей під високим кутом", sets: 3 },
-            { name: "Махи гантелями в сторони", sets: 4 },
-            { name: "Пек-дек (метелик на груди)", sets: 3 },
-            { name: "Відведення на середні дельти в кросовері", sets: 3 },
+            { name: "Махи гантелей в сторони", sets: 4 },
+            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3 },
+            { name: "Пек-дек", sets: 3 },
+            { name: "Відведення на середні дельти в кросовері", sets: 4 },
             { name: "Прес", sets: 3 }
           ]
         }
@@ -421,55 +445,63 @@
         {
           id: "p4_mon",
           short: "Пн",
-          title: "Понеділок — Верх А (Силовий + Руки А)",
+          title: "Понеділок",
           exercises: [
             { name: "Вертикальна тяга", sets: 3 },
-            { name: "Жим гантелей під кутом (верх грудей)", sets: 3 },
+            { name: "Жим гантелей під кутом", sets: 3 },
             { name: "Тяга штанги в нахилі", sets: 3 },
             { name: "Зведення на груди в метелику", sets: 3 },
             { name: "Пуловер", sets: 3 },
-            { name: "Махи гантелями в сторони", sets: 3 },
-            { name: "Лавка Скотта (біцепс)", sets: 3 },
-            { name: "Тріцепс у кросовері", sets: 3 }
+            { name: "Лавка Скотта", sets: 3 },
+            { name: "Тріцепс у кросовері", sets: 3 },
+            { name: "Біцепс стоячи штангою", sets: 3 },
+            { name: "Французький жим", sets: 3 }
           ]
         },
         {
           id: "p4_tue",
           short: "Вт",
-          title: "Вівторок — Ноги А + Середні дельти",
+          title: "Вівторок",
           exercises: [
-            { name: "Присідання", sets: 3 },
-            { name: "Передня поверхня стегна (розгинання)", sets: 3 },
-            { name: "Задня поверхня стегна (згинання)", sets: 3 },
-            { name: "Відведення на середні дельти в кросовері", sets: 3 },
+            { choices: BASE_CHOICES, sets: 3 },
+            { name: "Передня поверхня стегна", sets: 3 },
+            { name: "Задня поверхня стегна", sets: 3 },
+            { name: "Махи гантелей в сторони", sets: 4 },
+            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3 },
+            { name: "Пек-дек", sets: 3 },
+            { name: "Відведення на середні дельти в кросовері", sets: 4 },
             { name: "Прес", sets: 3 }
           ]
         },
         {
           id: "p4_thu",
           short: "Чт",
-          title: "Четвер — Верх Б (Акцент верх грудей + Руки Б)",
+          title: "Четвер",
           exercises: [
-            { name: "Жим гантелей під високим кутом", sets: 3 },
             { name: "Вертикальна тяга", sets: 3 },
+            { name: "Жим у Сміті під кутом", sets: 3 },
             { name: "Тяга штанги в нахилі", sets: 3 },
-            { name: "Пек-дек (метелик на груди)", sets: 3 },
+            { name: "Зведення на груди в метелику", sets: 3 },
             { name: "Пуловер", sets: 3 },
-            { name: "Махи гантелями в сторони", sets: 4 },
-            { name: "Підйом штанги на біцепс стоячи", sets: 3 },
+            { name: "Лавка Скотта", sets: 3 },
+            { name: "Тріцепс у кросовері", sets: 3 },
+            { name: "Біцепс стоячи штангою", sets: 3 },
             { name: "Французький жим", sets: 3 }
           ]
         },
         {
           id: "p4_fri",
           short: "Пт",
-          title: "П'ятниця — Ноги Б + Середні дельти",
+          title: "П'ятниця",
           exercises: [
-            { name: "Жим ногами", sets: 3 },
-            { name: "Передня поверхня стегна (розгинання)", sets: 3 },
-            { name: "Задня поверхня стегна (згинання)", sets: 3 },
-            { name: "Внутрішня / зовнішня поверхня стегна", sets: 3 },
-            { name: "Відведення на середні дельти в кросовері", sets: 3 }
+            { choices: BASE_CHOICES, sets: 3 },
+            { name: "Передня поверхня стегна", sets: 3 },
+            { name: "Задня поверхня стегна", sets: 3 },
+            { name: "Махи гантелей в сторони", sets: 4 },
+            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3 },
+            { name: "Пек-дек", sets: 3 },
+            { name: "Відведення на середні дельти в кросовері", sets: 4 },
+            { name: "Прес", sets: 3 }
           ]
         }
       ]
@@ -477,19 +509,12 @@
   };
 
   const STORAGE_STATE = "gym_tracker_state_v2";
+  const STORAGE_CHOICES = "gym_tracker_choices_v1";
   const STORAGE_HISTORY = "gym_tracker_history_v1";
   const STORAGE_PROG = "gym_tracker_active_prog";
 
-  // Міграція попередніх ваг із v1, якщо користувач уже щось вводив
-  let oldState = JSON.parse(localStorage.getItem("gym_tracker_state_v1") || "{}");
   let state = JSON.parse(localStorage.getItem(STORAGE_STATE) || "{}");
-  if (Object.keys(state).length === 0 && Object.keys(oldState).length > 0) {
-    ["mon", "tue", "thu", "fri", "sat"].forEach(k => {
-      if (oldState[k]) state["p5_" + k] = oldState[k];
-    });
-    localStorage.setItem(STORAGE_STATE, JSON.stringify(state));
-  }
-
+  let choicesState = JSON.parse(localStorage.getItem(STORAGE_CHOICES) || "{}");
   let historyLog = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]");
   let currentProgKey = localStorage.getItem(STORAGE_PROG) || "p5";
   if (!PROGRAMS[currentProgKey]) currentProgKey = "p5";
@@ -503,14 +528,29 @@
     localStorage.setItem(STORAGE_STATE, JSON.stringify(state));
   }
 
-  function getSetData(dayId, exIdx, setIdx) {
-    return state?.[dayId]?.[exIdx]?.[setIdx] || { weight: "", reps: "", done: false };
+  function getSelectedChoice(dayId, exIdx, choices) {
+    const key = `${dayId}_${exIdx}`;
+    return choicesState[key] && choices.includes(choicesState[key]) ? choicesState[key] : choices[0];
   }
 
-  function updateSetData(dayId, exIdx, setIdx, patch) {
+  function setSelectedChoice(dayId, exIdx, value) {
+    choicesState[`${dayId}_${exIdx}`] = value;
+    localStorage.setItem(STORAGE_CHOICES, JSON.stringify(choicesState));
+    render();
+  }
+
+  function getStorageKey(dayId, exIdx, ex) {
+    return ex.choices ? `${exIdx}_${getSelectedChoice(dayId, exIdx, ex.choices)}` : `${exIdx}`;
+  }
+
+  function getSetData(dayId, sKey, setIdx) {
+    return state?.[dayId]?.[sKey]?.[setIdx] || { weight: "", reps: "", done: false };
+  }
+
+  function updateSetData(dayId, sKey, setIdx, patch) {
     if (!state[dayId]) state[dayId] = {};
-    if (!state[dayId][exIdx]) state[dayId][exIdx] = {};
-    state[dayId][exIdx][setIdx] = { ...getSetData(dayId, exIdx, setIdx), ...patch };
+    if (!state[dayId][sKey]) state[dayId][sKey] = {};
+    state[dayId][sKey][setIdx] = { ...getSetData(dayId, sKey, setIdx), ...patch };
     saveState();
   }
 
@@ -605,15 +645,17 @@
     const entries = [];
 
     day.exercises.forEach((ex, exIdx) => {
+      const sKey = getStorageKey(day.id, exIdx, ex);
+      const exName = ex.choices ? getSelectedChoice(day.id, exIdx, ex.choices) : ex.name;
       const doneSets = [];
       for (let s = 0; s < ex.sets; s++) {
-        const d = getSetData(day.id, exIdx, s);
+        const d = getSetData(day.id, sKey, s);
         if (d.done || d.weight || d.reps) {
           doneSets.push(`${d.weight || 0}×${d.reps || 0}`);
         }
-        updateSetData(day.id, exIdx, s, { done: false });
+        updateSetData(day.id, sKey, s, { done: false });
       }
-      if (doneSets.length) entries.push({ name: ex.name, sets: doneSets.join(", ") });
+      if (doneSets.length) entries.push({ name: exName, sets: doneSets.join(", ") });
     });
 
     if (entries.length) {
@@ -634,8 +676,9 @@
   function resetChecks() {
     const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
     day.exercises.forEach((ex, exIdx) => {
+      const sKey = getStorageKey(day.id, exIdx, ex);
       for (let s = 0; s < ex.sets; s++) {
-        updateSetData(day.id, exIdx, s, { done: false });
+        updateSetData(day.id, sKey, s, { done: false });
       }
     });
     render();
@@ -667,21 +710,31 @@
     let html = `<p class="day-title">${day.title}</p>`;
 
     day.exercises.forEach((ex, exIdx) => {
-      html += `<div class="card">
-        <div class="ex-title">${ex.name}</div>
-        <div class="labels-row"><span>#</span><span>Кг</span><span>Повт.</span><span>✓</span></div>`;
+      const sKey = getStorageKey(day.id, exIdx, ex);
+      html += `<div class="card">`;
+
+      if (ex.choices) {
+        const current = getSelectedChoice(day.id, exIdx, ex.choices);
+        html += `<select class="ex-select" onchange="setSelectedChoice('${day.id}', ${exIdx}, this.value)">
+          ${ex.choices.map(c => `<option value="${c}" ${c === current ? "selected" : ""}>${c}</option>`).join("")}
+        </select>`;
+      } else {
+        html += `<div class="ex-title">${ex.name}</div>`;
+      }
+
+      html += `<div class="labels-row"><span>#</span><span>Кг</span><span>Повт.</span><span>✓</span></div>`;
 
       for (let s = 0; s < ex.sets; s++) {
-        const d = getSetData(day.id, exIdx, s);
+        const d = getSetData(day.id, sKey, s);
         html += `
           <div class="set-row">
             <div class="set-num">${s + 1}</div>
             <input type="number" inputmode="decimal" placeholder="кг" value="${d.weight}"
-                   onchange="updateSetData('${day.id}', ${exIdx}, ${s}, { weight: this.value })" />
+                   onchange="updateSetData('${day.id}', '${sKey}', ${s}, { weight: this.value })" />
             <input type="number" inputmode="numeric" placeholder="повт" value="${d.reps}"
-                   onchange="updateSetData('${day.id}', ${exIdx}, ${s}, { reps: this.value })" />
+                   onchange="updateSetData('${day.id}', '${sKey}', ${s}, { reps: this.value })" />
             <button class="check-btn ${d.done ? "done" : ""}"
-                    onclick="toggleDone('${day.id}', ${exIdx}, ${s})">${d.done ? "✓" : ""}</button>
+                    onclick="toggleDone('${day.id}', '${sKey}', ${s})">${d.done ? "✓" : ""}</button>
           </div>`;
       }
       html += `</div>`;
@@ -696,10 +749,10 @@
     app.innerHTML = html;
   }
 
-  function toggleDone(dayId, exIdx, setIdx) {
-    const cur = getSetData(dayId, exIdx, setIdx);
+  function toggleDone(dayId, sKey, setIdx) {
+    const cur = getSetData(dayId, sKey, setIdx);
     const nextDone = !cur.done;
-    updateSetData(dayId, exIdx, setIdx, { done: nextDone });
+    updateSetData(dayId, sKey, setIdx, { done: nextDone });
     if (nextDone) startTimer(180);
     render();
   }
@@ -711,7 +764,10 @@
   };
 
   render();
-  if ('serviceWorker' in navigator) { navigator.serviceWorker.register('sw.js'); }
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
 </script>
 </body>
 </html>
