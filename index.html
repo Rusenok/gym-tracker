@@ -128,10 +128,18 @@
       margin: 0 auto;
     }
 
+    .day-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0 0 12px 2px;
+      gap: 8px;
+    }
+
     .day-title {
       font-size: 15px;
       color: var(--muted);
-      margin: 0 0 12px 2px;
+      margin: 0;
     }
 
     .card {
@@ -142,10 +150,20 @@
       margin-bottom: 12px;
     }
 
+    .ex-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
     .ex-title {
       font-size: 15px;
       font-weight: 600;
-      margin: 0 0 10px 0;
+      margin: 0;
+      flex: 1;
+      line-height: 1.3;
     }
 
     .ex-select {
@@ -157,11 +175,34 @@
       padding: 8px 10px;
       font-size: 15px;
       font-weight: 600;
-      margin-bottom: 10px;
       outline: none;
     }
     .ex-select:focus {
       border-color: var(--accent);
+    }
+
+    .ex-actions {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      width: 28px;
+      height: 28px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn.danger:hover, .icon-btn.danger:active {
+      color: var(--danger);
+      border-color: var(--danger);
     }
 
     .set-row {
@@ -229,10 +270,47 @@
       letter-spacing: 0.04em;
     }
 
+    .set-controls {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(43, 49, 64, 0.6);
+    }
+
+    .set-ctrl-btn {
+      flex: 1;
+      background: var(--card-2);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .set-ctrl-btn:active {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .btn-add-ex {
+      width: 100%;
+      background: var(--card);
+      color: var(--accent);
+      border: 1px dashed var(--accent);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
     .actions {
       display: flex;
       gap: 10px;
-      margin-top: 16px;
+      margin-top: 6px;
     }
 
     .btn-primary {
@@ -304,12 +382,55 @@
       color: var(--danger);
     }
 
+    /* History Toolbar & Clean Cards */
+    .history-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+    .history-count {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .btn-del-mode {
+      background: var(--card);
+      color: var(--danger);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-del-mode.active {
+      background: var(--danger);
+      color: #fff;
+      border-color: var(--danger);
+    }
+
     details.history-item {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       margin-bottom: 10px;
       overflow: hidden;
+    }
+    .history-item-del {
+      background: var(--card);
+      border: 1px solid rgba(239, 68, 68, 0.55);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+    .history-item-del:active {
+      background: rgba(239, 68, 68, 0.14);
     }
     details.history-item summary {
       list-style: none;
@@ -357,17 +478,44 @@
     .history-body {
       border-top: 1px solid var(--border);
       padding: 10px 14px 12px;
-      background: rgba(255, 255, 255, 0.02);
+      background: rgba(255, 255, 255, 0.015);
     }
-    .history-line {
+    .history-ex-block {
+      margin-bottom: 10px;
+    }
+    .history-ex-block:last-child {
+      margin-bottom: 0;
+    }
+    .history-ex-name {
       font-size: 13px;
-      color: var(--muted);
-      margin: 4px 0;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 5px;
     }
-    .history-line b { color: var(--text); }
+    .history-sets-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .history-set-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 3px 8px;
+      font-size: 12px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .history-set-pill b {
+      color: var(--text);
+      font-weight: 600;
+    }
+    .del-tag {
+      color: var(--danger);
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
     .empty { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 14px; }
   </style>
 </head>
@@ -399,7 +547,7 @@
 <script>
   const BASE_CHOICES = ["Присідання", "Жим лежачи", "Румунська тяга"];
 
-  const PROGRAMS = {
+  const DEFAULT_PROGRAMS = {
     p5: {
       label: "5 днів",
       days: [
@@ -545,11 +693,13 @@
     }
   };
 
+  const STORAGE_PROGRAMS = "gym_tracker_programs_v1";
   const STORAGE_STATE = "gym_tracker_state_v2";
   const STORAGE_CHOICES = "gym_tracker_choices_v1";
   const STORAGE_HISTORY = "gym_tracker_history_v1";
   const STORAGE_PROG = "gym_tracker_active_prog";
 
+  let PROGRAMS = JSON.parse(localStorage.getItem(STORAGE_PROGRAMS) || "null") || JSON.parse(JSON.stringify(DEFAULT_PROGRAMS));
   let state = JSON.parse(localStorage.getItem(STORAGE_STATE) || "{}");
   let choicesState = JSON.parse(localStorage.getItem(STORAGE_CHOICES) || "{}");
   let historyLog = JSON.parse(localStorage.getItem(STORAGE_HISTORY) || "[]");
@@ -557,9 +707,14 @@
   if (!PROGRAMS[currentProgKey]) currentProgKey = "p5";
   let currentDayId = PROGRAMS[currentProgKey].days[0].id;
   let showHistory = false;
+  let deleteMode = false;
 
   let timerInterval = null;
   let timeLeft = 0;
+
+  function savePrograms() {
+    localStorage.setItem(STORAGE_PROGRAMS, JSON.stringify(PROGRAMS));
+  }
 
   function saveState() {
     localStorage.setItem(STORAGE_STATE, JSON.stringify(state));
@@ -589,6 +744,67 @@
     if (!state[dayId][sKey]) state[dayId][sKey] = {};
     state[dayId][sKey][setIdx] = { ...getSetData(dayId, sKey, setIdx), ...patch };
     saveState();
+  }
+
+  function clearDayInputs(dayId) {
+    delete state[dayId];
+    saveState();
+  }
+
+  function addSet(exIdx) {
+    const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
+    day.exercises[exIdx].sets = Math.min(20, day.exercises[exIdx].sets + 1);
+    savePrograms();
+    render();
+  }
+
+  function removeSet(exIdx) {
+    const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
+    if (day.exercises[exIdx].sets > 1) {
+      day.exercises[exIdx].sets -= 1;
+      savePrograms();
+      render();
+    }
+  }
+
+  function renameExercise(exIdx) {
+    const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
+    const ex = day.exercises[exIdx];
+    const currentName = ex.choices ? getSelectedChoice(day.id, exIdx, ex.choices) : ex.name;
+    const newName = prompt("Нова назва вправи:", currentName);
+    if (!newName || !newName.trim()) return;
+    if (ex.choices) {
+      const idx = ex.choices.indexOf(currentName);
+      if (idx !== -1) ex.choices[idx] = newName.trim();
+      choicesState[`${day.id}_${exIdx}`] = newName.trim();
+      localStorage.setItem(STORAGE_CHOICES, JSON.stringify(choicesState));
+    } else {
+      ex.name = newName.trim();
+    }
+    savePrograms();
+    render();
+  }
+
+  function deleteExercise(exIdx) {
+    const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
+    const ex = day.exercises[exIdx];
+    const name = ex.choices ? getSelectedChoice(day.id, exIdx, ex.choices) : ex.name;
+    if (confirm(`Видалити вправу «${name}»?`)) {
+      day.exercises.splice(exIdx, 1);
+      delete state[day.id];
+      saveState();
+      savePrograms();
+      render();
+    }
+  }
+
+  function addExercise() {
+    const name = prompt("Назва нової вправи:");
+    if (!name || !name.trim()) return;
+    const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
+    day.exercises.push({ name: name.trim(), sets: 3 });
+    savePrograms();
+    render();
   }
 
   function playBeep() {
@@ -650,6 +866,7 @@
     localStorage.setItem(STORAGE_PROG, progKey);
     currentDayId = PROGRAMS[progKey].days[0].id;
     showHistory = false;
+    deleteMode = false;
     document.getElementById("toggleHistoryBtn").textContent = "Історія";
     render();
   }
@@ -671,6 +888,7 @@
 
   function selectDay(id) {
     showHistory = false;
+    deleteMode = false;
     currentDayId = id;
     document.getElementById("toggleHistoryBtn").textContent = "Історія";
     render();
@@ -690,7 +908,6 @@
         if (d.done || d.weight || d.reps) {
           doneSets.push(`${d.weight || 0}×${d.reps || 0}`);
         }
-        updateSetData(day.id, sKey, s, { done: false });
       }
       if (doneSets.length) entries.push({ name: exName, sets: doneSets.join(", ") });
     });
@@ -705,20 +922,35 @@
       localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyLog.slice(0, 60)));
     }
 
+    clearDayInputs(day.id);
     stopTimer();
     render();
-    alert("Тренування збережено в історію! Галочки скинуто.");
+    alert("Тренування збережено в історію! Усі поля очищено.");
   }
 
-  function resetChecks() {
-    const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
-    day.exercises.forEach((ex, exIdx) => {
-      const sKey = getStorageKey(day.id, exIdx, ex);
-      for (let s = 0; s < ex.sets; s++) {
-        updateSetData(day.id, sKey, s, { done: false });
-      }
-    });
+  function resetAllFields() {
+    if (confirm("Очистити всі введені ваги, повторення та галочки за цей день?")) {
+      clearDayInputs(currentDayId);
+      stopTimer();
+      render();
+    }
+  }
+
+  function toggleDeleteMode() {
+    deleteMode = !deleteMode;
     render();
+  }
+
+  function deleteHistoryItem(idx) {
+    historyLog.splice(idx, 1);
+    localStorage.setItem(STORAGE_HISTORY, JSON.stringify(historyLog));
+    if (!historyLog.length) deleteMode = false;
+    render();
+  }
+
+  function formatSetsHtml(setsStr) {
+    const parts = setsStr.split(",").map(p => p.trim()).filter(Boolean);
+    return parts.map((p, i) => `<span class="history-set-pill">${i + 1}: <b>${p}</b></span>`).join("");
   }
 
   function render() {
@@ -731,48 +963,89 @@
         app.innerHTML = `<div class="empty">Історія ще порожня.<br>Заверши перше тренування, щоб воно тут з'явилось.</div>`;
         return;
       }
-      app.innerHTML = historyLog.map(item => `
-        <details class="history-item">
-          <summary>
-            <div class="history-title-wrap">
-              ${item.prog ? `<span class="history-badge">${item.prog}</span>` : ""}
-              <span>${item.day}</span>
-            </div>
-            <div class="history-meta">
-              <span>${item.entries.length} впр. · ${item.date}</span>
-              <span class="history-arrow">▼</span>
-            </div>
-          </summary>
-          <div class="history-body">
-            ${item.entries.map(e => `
-              <div class="history-line">
-                <b>${e.name}</b>
-                <span>${e.sets}</span>
+
+      let html = `
+        <div class="history-toolbar">
+          <span class="history-count">${deleteMode ? "Натисни на день, щоб видалити:" : `Записів: ${historyLog.length}`}</span>
+          <button class="btn-del-mode ${deleteMode ? "active" : ""}" onclick="toggleDeleteMode()">
+            ${deleteMode ? "Готово" : "Видалити"}
+          </button>
+        </div>
+      `;
+
+      html += historyLog.map((item, idx) => {
+        if (deleteMode) {
+          return `
+            <div class="history-item-del" onclick="deleteHistoryItem(${idx})">
+              <div class="history-title-wrap">
+                ${item.prog ? `<span class="history-badge">${item.prog}</span>` : ""}
+                <span>${item.day}</span>
               </div>
-            `).join("")}
-          </div>
-        </details>
-      `).join("");
+              <div class="history-meta">
+                <span>${item.date}</span>
+                <span class="del-tag">✕ Видалити</span>
+              </div>
+            </div>
+          `;
+        }
+        return `
+          <details class="history-item">
+            <summary>
+              <div class="history-title-wrap">
+                ${item.prog ? `<span class="history-badge">${item.prog}</span>` : ""}
+                <span>${item.day}</span>
+              </div>
+              <div class="history-meta">
+                <span>${item.entries.length} впр. · ${item.date}</span>
+                <span class="history-arrow">▼</span>
+              </div>
+            </summary>
+            <div class="history-body">
+              ${item.entries.map(e => `
+                <div class="history-ex-block">
+                  <div class="history-ex-name">${e.name}</div>
+                  <div class="history-sets-list">${formatSetsHtml(e.sets)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </details>
+        `;
+      }).join("");
+
+      app.innerHTML = html;
       return;
     }
 
     const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
-    let html = `<p class="day-title">${day.title}</p>`;
+    let html = `
+      <div class="day-head">
+        <p class="day-title">${day.title}</p>
+      </div>
+    `;
 
     day.exercises.forEach((ex, exIdx) => {
       const sKey = getStorageKey(day.id, exIdx, ex);
-      html += `<div class="card">`;
+      html += `<div class="card">
+        <div class="ex-header">`;
 
       if (ex.choices) {
         const current = getSelectedChoice(day.id, exIdx, ex.choices);
-        html += `<select class="ex-select" onchange="setSelectedChoice('${day.id}', ${exIdx}, this.value)">
-          ${ex.choices.map(c => `<option value="${c}" ${c === current ? "selected" : ""}>${c}</option>`).join("")}
-        </select>`;
+        html += `<div style="flex:1;">
+          <select class="ex-select" onchange="setSelectedChoice('${day.id}', ${exIdx}, this.value)">
+            ${ex.choices.map(c => `<option value="${c}" ${c === current ? "selected" : ""}>${c}</option>`).join("")}
+          </select>
+        </div>`;
       } else {
         html += `<div class="ex-title">${ex.name}</div>`;
       }
 
-      html += `<div class="labels-row"><span>#</span><span>Кг</span><span>Повт.</span><span>✓</span></div>`;
+      html += `
+          <div class="ex-actions">
+            <button class="icon-btn" title="Перейменувати" onclick="renameExercise(${exIdx})">✎</button>
+            <button class="icon-btn danger" title="Видалити вправу" onclick="deleteExercise(${exIdx})">✕</button>
+          </div>
+        </div>
+        <div class="labels-row"><span>#</span><span>Кг</span><span>Повт.</span><span>✓</span></div>`;
 
       for (let s = 0; s < ex.sets; s++) {
         const d = getSetData(day.id, sKey, s);
@@ -787,13 +1060,20 @@
                     onclick="toggleDone('${day.id}', '${sKey}', ${s})">${d.done ? "✓" : ""}</button>
           </div>`;
       }
-      html += `</div>`;
+
+      html += `
+        <div class="set-controls">
+          <button class="set-ctrl-btn" onclick="removeSet(${exIdx})">− Підхід</button>
+          <button class="set-ctrl-btn" onclick="addSet(${exIdx})">+ Підхід</button>
+        </div>
+      </div>`;
     });
 
     html += `
+      <button class="btn-add-ex" onclick="addExercise()">+ Додати вправу</button>
       <div class="actions">
         <button class="btn-primary" onclick="finishWorkout()">Завершити тренування</button>
-        <button class="btn-reset" onclick="resetChecks()">Скинути ✓</button>
+        <button class="btn-reset" onclick="resetAllFields()">Скинути все</button>
       </div>`;
 
     app.innerHTML = html;
@@ -809,6 +1089,7 @@
 
   document.getElementById("toggleHistoryBtn").onclick = () => {
     showHistory = !showHistory;
+    deleteMode = false;
     document.getElementById("toggleHistoryBtn").textContent = showHistory ? "До програми" : "Історія";
     render();
   };
