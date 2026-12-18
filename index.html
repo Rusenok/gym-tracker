@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+html_code = r"""<!DOCTYPE html>
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
@@ -54,6 +54,28 @@
       font-weight: 700;
       white-space: nowrap;
     }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .workout-timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .workout-timer-pill.hidden { display: none; }
 
     .program-switch {
       display: flex;
@@ -166,7 +188,6 @@
       line-height: 1.3;
     }
 
-
     .ex-rec {
       display: inline-flex;
       align-items: center;
@@ -205,6 +226,26 @@
       display: flex;
       gap: 4px;
       flex-shrink: 0;
+    }
+
+    .unit-btn {
+      background: var(--card-2);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      height: 28px;
+      padding: 0 8px;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .unit-btn.lb {
+      color: #fbbf24;
+      border-color: rgba(251, 191, 36, 0.45);
+      background: rgba(251, 191, 36, 0.1);
     }
 
     .icon-btn {
@@ -409,10 +450,25 @@
       align-items: center;
       margin-bottom: 12px;
       gap: 8px;
+      flex-wrap: wrap;
     }
     .history-count {
       font-size: 13px;
       color: var(--muted);
+    }
+    .history-toolbar-btns {
+      display: flex;
+      gap: 6px;
+    }
+    .btn-copy-ai {
+      background: rgba(59, 130, 246, 0.14);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.4);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
     .btn-del-mode {
       background: var(--card);
@@ -420,7 +476,7 @@
       border: 1px solid var(--border);
       border-radius: 8px;
       padding: 6px 12px;
-      font-size: 13px;
+      font-size: 12px;
       font-weight: 600;
       cursor: pointer;
     }
@@ -500,6 +556,19 @@
       padding: 10px 14px 12px;
       background: rgba(255, 255, 255, 0.015);
     }
+    .history-time-info {
+      font-size: 12px;
+      color: #6ee7b7;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: 8px;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
     .history-ex-block {
       margin-bottom: 10px;
     }
@@ -544,7 +613,10 @@
   <header>
     <div class="header-top">
       <h1>💪 Трекер залу</h1>
-      <button class="btn-ghost" id="toggleHistoryBtn">Історія</button>
+      <div class="header-right">
+        <span class="workout-timer-pill hidden" id="workoutTimerBadge">⏱ 00:00</span>
+        <button class="btn-ghost" id="toggleHistoryBtn">Історія</button>
+      </div>
     </div>
     <div class="program-switch" id="programSwitch">
       <button class="prog-btn" data-prog="p5" onclick="selectProgram('p5')">5 днів</button>
@@ -576,15 +648,15 @@
           short: "Пн",
           title: "Понеділок",
           exercises: [
-            { name: "Вертикальна тяга", sets: 3 },
-            { name: "Жим гантелей під кутом", sets: 3 },
-            { name: "Тяга штанги в нахилі", sets: 3 },
-            { name: "Зведення на груди в метелику", sets: 3 },
-            { name: "Пуловер", sets: 3 },
-            { name: "Лавка Скотта", sets: 3 },
-            { name: "Тріцепс у кросовері", sets: 3 },
-            { name: "Біцепс стоячи штангою", sets: 3 },
-            { name: "Французький жим", sets: 3 }
+            { name: "Вертикальна тяга", sets: 3, unit: "kg" },
+            { name: "Жим гантелей під кутом", sets: 3, unit: "kg" },
+            { name: "Тяга штанги в нахилі", sets: 3, unit: "kg" },
+            { name: "Зведення на груди в метелику", sets: 3, unit: "kg" },
+            { name: "Пуловер", sets: 3, unit: "kg" },
+            { name: "Лавка Скотта", sets: 3, unit: "kg" },
+            { name: "Тріцепс у кросовері", sets: 3, unit: "kg" },
+            { name: "Біцепс стоячи штангою", sets: 3, unit: "kg" },
+            { name: "Французький жим", sets: 3, unit: "kg" }
           ]
         },
         {
@@ -592,14 +664,14 @@
           short: "Вт",
           title: "Вівторок",
           exercises: [
-            { choices: BASE_CHOICES, sets: 3 },
-            { name: "Передня поверхня стегна", sets: 3 },
-            { name: "Задня поверхня стегна", sets: 3 },
-            { name: "Махи гантелей в сторони", sets: 4 },
-            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3 },
-            { name: "Пек-дек", sets: 3 },
-            { name: "Відведення на середні дельти в кросовері", sets: 4 },
-            { name: "Прес", sets: 3 }
+            { choices: BASE_CHOICES, sets: 3, unit: "kg" },
+            { name: "Передня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Задня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Махи гантелей в сторони", sets: 4, unit: "kg" },
+            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3, unit: "kg" },
+            { name: "Пек-дек", sets: 3, unit: "kg" },
+            { name: "Відведення на середні дельти в кросовері", sets: 4, unit: "kg" },
+            { name: "Прес", sets: 3, unit: "kg" }
           ]
         },
         {
@@ -607,15 +679,15 @@
           short: "Чт",
           title: "Четвер",
           exercises: [
-            { name: "Вертикальна тяга", sets: 3 },
-            { name: "Жим гантелей під кутом", sets: 3 },
-            { name: "Тяга штанги в нахилі", sets: 3 },
-            { name: "Зведення на груди в метелику", sets: 3 },
-            { name: "Пуловер", sets: 3 },
-            { name: "Лавка Скотта", sets: 3 },
-            { name: "Тріцепс у кросовері", sets: 3 },
-            { name: "Біцепс стоячи штангою", sets: 3 },
-            { name: "Французький жим", sets: 3 }
+            { name: "Вертикальна тяга", sets: 3, unit: "kg" },
+            { name: "Жим гантелей під кутом", sets: 3, unit: "kg" },
+            { name: "Тяга штанги в нахилі", sets: 3, unit: "kg" },
+            { name: "Зведення на груди в метелику", sets: 3, unit: "kg" },
+            { name: "Пуловер", sets: 3, unit: "kg" },
+            { name: "Лавка Скотта", sets: 3, unit: "kg" },
+            { name: "Тріцепс у кросовері", sets: 3, unit: "kg" },
+            { name: "Біцепс стоячи штангою", sets: 3, unit: "kg" },
+            { name: "Французький жим", sets: 3, unit: "kg" }
           ]
         },
         {
@@ -623,11 +695,11 @@
           short: "Пт",
           title: "П'ятниця",
           exercises: [
-            { name: "Жим ногами", sets: 3 },
-            { name: "Передня поверхня стегна", sets: 3 },
-            { name: "Задня поверхня стегна", sets: 3 },
-            { name: "Внутрішня поверхня стегна", sets: 3 },
-            { name: "Зовнішня поверхня стегна", sets: 3 }
+            { name: "Жим ногами", sets: 3, unit: "kg" },
+            { name: "Передня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Задня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Внутрішня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Зовнішня поверхня стегна", sets: 3, unit: "kg" }
           ]
         },
         {
@@ -635,11 +707,11 @@
           short: "Сб",
           title: "Субота",
           exercises: [
-            { name: "Махи гантелей в сторони", sets: 4 },
-            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3 },
-            { name: "Пек-дек", sets: 3 },
-            { name: "Відведення на середні дельти в кросовері", sets: 4 },
-            { name: "Прес", sets: 3 }
+            { name: "Махи гантелей в сторони", sets: 4, unit: "kg" },
+            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3, unit: "kg" },
+            { name: "Пек-дек", sets: 3, unit: "kg" },
+            { name: "Відведення на середні дельти в кросовері", sets: 4, unit: "kg" },
+            { name: "Прес", sets: 3, unit: "kg" }
           ]
         }
       ]
@@ -652,15 +724,15 @@
           short: "Пн",
           title: "Понеділок",
           exercises: [
-            { name: "Вертикальна тяга", sets: 3 },
-            { name: "Жим гантелей під кутом", sets: 3 },
-            { name: "Тяга штанги в нахилі", sets: 3 },
-            { name: "Зведення на груди в метелику", sets: 3 },
-            { name: "Пуловер", sets: 3 },
-            { name: "Лавка Скотта", sets: 3 },
-            { name: "Тріцепс у кросовері", sets: 3 },
-            { name: "Біцепс стоячи штангою", sets: 3 },
-            { name: "Французький жим", sets: 3 }
+            { name: "Вертикальна тяга", sets: 3, unit: "kg" },
+            { name: "Жим гантелей під кутом", sets: 3, unit: "kg" },
+            { name: "Тяга штанги в нахилі", sets: 3, unit: "kg" },
+            { name: "Зведення на груди в метелику", sets: 3, unit: "kg" },
+            { name: "Пуловер", sets: 3, unit: "kg" },
+            { name: "Лавка Скотта", sets: 3, unit: "kg" },
+            { name: "Тріцепс у кросовері", sets: 3, unit: "kg" },
+            { name: "Біцепс стоячи штангою", sets: 3, unit: "kg" },
+            { name: "Французький жим", sets: 3, unit: "kg" }
           ]
         },
         {
@@ -668,14 +740,14 @@
           short: "Вт",
           title: "Вівторок",
           exercises: [
-            { choices: BASE_CHOICES, sets: 3 },
-            { name: "Передня поверхня стегна", sets: 3 },
-            { name: "Задня поверхня стегна", sets: 3 },
-            { name: "Махи гантелей в сторони", sets: 4 },
-            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3 },
-            { name: "Пек-дек", sets: 3 },
-            { name: "Відведення на середні дельти в кросовері", sets: 4 },
-            { name: "Прес", sets: 3 }
+            { choices: BASE_CHOICES, sets: 3, unit: "kg" },
+            { name: "Передня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Задня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Махи гантелей в сторони", sets: 4, unit: "kg" },
+            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3, unit: "kg" },
+            { name: "Пек-дек", sets: 3, unit: "kg" },
+            { name: "Відведення на середні дельти в кросовері", sets: 4, unit: "kg" },
+            { name: "Прес", sets: 3, unit: "kg" }
           ]
         },
         {
@@ -683,15 +755,15 @@
           short: "Чт",
           title: "Четвер",
           exercises: [
-            { name: "Вертикальна тяга", sets: 3 },
-            { name: "Жим у Сміті під кутом", sets: 3 },
-            { name: "Тяга штанги в нахилі", sets: 3 },
-            { name: "Зведення на груди в метелику", sets: 3 },
-            { name: "Пуловер", sets: 3 },
-            { name: "Лавка Скотта", sets: 3 },
-            { name: "Тріцепс у кросовері", sets: 3 },
-            { name: "Біцепс стоячи штангою", sets: 3 },
-            { name: "Французький жим", sets: 3 }
+            { name: "Вертикальна тяга", sets: 3, unit: "kg" },
+            { name: "Жим у Сміті під кутом", sets: 3, unit: "kg" },
+            { name: "Тяга штанги в нахилі", sets: 3, unit: "kg" },
+            { name: "Зведення на груди в метелику", sets: 3, unit: "kg" },
+            { name: "Пуловер", sets: 3, unit: "kg" },
+            { name: "Лавка Скотта", sets: 3, unit: "kg" },
+            { name: "Тріцепс у кросовері", sets: 3, unit: "kg" },
+            { name: "Біцепс стоячи штангою", sets: 3, unit: "kg" },
+            { name: "Французький жим", sets: 3, unit: "kg" }
           ]
         },
         {
@@ -699,14 +771,14 @@
           short: "Пт",
           title: "П'ятниця",
           exercises: [
-            { choices: BASE_CHOICES, sets: 3 },
-            { name: "Передня поверхня стегна", sets: 3 },
-            { name: "Задня поверхня стегна", sets: 3 },
-            { name: "Махи гантелей в сторони", sets: 4 },
-            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3 },
-            { name: "Пек-дек", sets: 3 },
-            { name: "Відведення на середні дельти в кросовері", sets: 4 },
-            { name: "Прес", sets: 3 }
+            { choices: BASE_CHOICES, sets: 3, unit: "kg" },
+            { name: "Передня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Задня поверхня стегна", sets: 3, unit: "kg" },
+            { name: "Махи гантелей в сторони", sets: 4, unit: "kg" },
+            { name: "Жим гантелей під високим кутом (не прямим)", sets: 3, unit: "kg" },
+            { name: "Пек-дек", sets: 3, unit: "kg" },
+            { name: "Відведення на середні дельти в кросовері", sets: 4, unit: "kg" },
+            { name: "Прес", sets: 3, unit: "kg" }
           ]
         }
       ]
@@ -718,6 +790,7 @@
   const STORAGE_CHOICES = "gym_tracker_choices_v1";
   const STORAGE_HISTORY = "gym_tracker_history_v1";
   const STORAGE_PROG = "gym_tracker_active_prog";
+  const STORAGE_WORKOUT_START = "gym_tracker_workout_start";
 
   let PROGRAMS = JSON.parse(localStorage.getItem(STORAGE_PROGRAMS) || "null") || JSON.parse(JSON.stringify(DEFAULT_PROGRAMS));
   let state = JSON.parse(localStorage.getItem(STORAGE_STATE) || "{}");
@@ -731,6 +804,67 @@
 
   let timerInterval = null;
   let timeLeft = 0;
+
+  // Full Workout Timer (persists across reloads until finished/reset)
+  let workoutStartTs = localStorage.getItem(STORAGE_WORKOUT_START)
+    ? parseInt(localStorage.getItem(STORAGE_WORKOUT_START), 10)
+    : null;
+  let workoutTimerInterval = null;
+
+  function formatDurationMMSS(ms) {
+    const totalSec = Math.max(0, Math.floor(ms / 1000));
+    const h = Math.floor(totalSec / 3600);
+    const m = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
+    const s = String(totalSec % 60).padStart(2, "0");
+    return h > 0 ? `${h}:${m}:${s}` : `${m}:${s}`;
+  }
+
+  function formatDurationReadable(ms) {
+    const totalMin = Math.max(1, Math.round(ms / 60000));
+    const h = Math.floor(totalMin / 60);
+    const m = totalMin % 60;
+    if (h > 0 && m > 0) return `${h} год ${m} хв`;
+    if (h > 0) return `${h} год`;
+    return `${m} хв`;
+  }
+
+  function formatClockHHMM(ts) {
+    return new Date(ts).toLocaleTimeString("uk-UA", { hour: "2-digit", minute: "2-digit" });
+  }
+
+  function updateWorkoutTimerUI() {
+    const badge = document.getElementById("workoutTimerBadge");
+    if (!workoutStartTs) {
+      badge.classList.add("hidden");
+      return;
+    }
+    badge.classList.remove("hidden");
+    badge.textContent = `⏱ ${formatDurationMMSS(Date.now() - workoutStartTs)}`;
+  }
+
+  function ensureWorkoutTimerStarted() {
+    if (!workoutStartTs) {
+      workoutStartTs = Date.now();
+      localStorage.setItem(STORAGE_WORKOUT_START, String(workoutStartTs));
+    }
+    if (!workoutTimerInterval) {
+      workoutTimerInterval = setInterval(updateWorkoutTimerUI, 1000);
+    }
+    updateWorkoutTimerUI();
+  }
+
+  function resetWorkoutTimer() {
+    workoutStartTs = null;
+    localStorage.removeItem(STORAGE_WORKOUT_START);
+    clearInterval(workoutTimerInterval);
+    workoutTimerInterval = null;
+    updateWorkoutTimerUI();
+  }
+
+  if (workoutStartTs) {
+    workoutTimerInterval = setInterval(updateWorkoutTimerUI, 1000);
+    updateWorkoutTimerUI();
+  }
 
   function savePrograms() {
     localStorage.setItem(STORAGE_PROGRAMS, JSON.stringify(PROGRAMS));
@@ -753,6 +887,22 @@
 
   function getStorageKey(dayId, exIdx, ex) {
     return ex.choices ? `${exIdx}_${getSelectedChoice(dayId, exIdx, ex.choices)}` : `${exIdx}`;
+  }
+
+  function getExUnit(ex) {
+    return ex.unit === "lb" ? "lb" : "kg";
+  }
+
+  function getUnitLabel(unit) {
+    return unit === "lb" ? "lb" : "кг";
+  }
+
+  function toggleExUnit(exIdx) {
+    const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
+    const ex = day.exercises[exIdx];
+    ex.unit = getExUnit(ex) === "lb" ? "kg" : "lb";
+    savePrograms();
+    render();
   }
 
   function getSetData(dayId, sKey, setIdx) {
@@ -822,7 +972,7 @@
     const name = prompt("Назва нової вправи:");
     if (!name || !name.trim()) return;
     const day = PROGRAMS[currentProgKey].days.find(d => d.id === currentDayId);
-    day.exercises.push({ name: name.trim(), sets: 3 });
+    day.exercises.push({ name: name.trim(), sets: 3, unit: "kg" });
     savePrograms();
     render();
   }
@@ -922,6 +1072,7 @@
     day.exercises.forEach((ex, exIdx) => {
       const sKey = getStorageKey(day.id, exIdx, ex);
       const exName = ex.choices ? getSelectedChoice(day.id, exIdx, ex.choices) : ex.name;
+      const unit = getExUnit(ex);
       const doneSets = [];
       for (let s = 0; s < ex.sets; s++) {
         const d = getSetData(day.id, sKey, s);
@@ -929,12 +1080,19 @@
           doneSets.push(`${d.weight || 0}×${d.reps || 0}`);
         }
       }
-      if (doneSets.length) entries.push({ name: exName, sets: doneSets.join(", ") });
+      if (doneSets.length) entries.push({ name: exName, sets: doneSets.join(", "), unit });
     });
+
+    const endTs = Date.now();
+    const startTs = workoutStartTs || endTs;
+    const durationStr = workoutStartTs ? formatDurationReadable(endTs - startTs) : "";
+    const timeRangeStr = workoutStartTs ? `${formatClockHHMM(startTs)}–${formatClockHHMM(endTs)}` : formatClockHHMM(endTs);
 
     if (entries.length) {
       historyLog.unshift({
-        date: new Date().toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }),
+        date: new Date(endTs).toLocaleString("uk-UA", { day: "2-digit", month: "2-digit" }),
+        timeRange: timeRangeStr,
+        duration: durationStr,
         prog: prog.label,
         day: day.title,
         entries
@@ -943,14 +1101,19 @@
     }
 
     clearDayInputs(day.id);
+    resetWorkoutTimer();
     stopTimer();
     render();
-    alert("Тренування збережено в історію! Усі поля очищено.");
+    alert(durationStr
+      ? `Тренування збережено!\nЧас: ${timeRangeStr} (${durationStr}). Усі поля очищено.`
+      : "Тренування збережено в історію! Усі поля очищено."
+    );
   }
 
   function resetAllFields() {
-    if (confirm("Очистити всі введені ваги, повторення та галочки за цей день?")) {
+    if (confirm("Очистити всі введені ваги, повторення, галочки та скинути таймер тренування?")) {
       clearDayInputs(currentDayId);
+      resetWorkoutTimer();
       stopTimer();
       render();
     }
@@ -968,11 +1131,53 @@
     render();
   }
 
-  function formatSetsHtml(setsStr) {
-    const parts = setsStr.split(",").map(p => p.trim()).filter(Boolean);
-    return parts.map((p, i) => `<span class="history-set-pill">${i + 1}: <b>${p}</b></span>`).join("");
+  function copyHistoryForAI() {
+    if (!historyLog.length) {
+      alert("Історія порожня — нічого копіювати.");
+      return;
+    }
+    const lines = ["Ось історія моїх тренувань (вага×повторення):"];
+    historyLog.forEach(item => {
+      const timeInfo = item.duration
+        ? ` | ${item.timeRange || ""} (${item.duration})`
+        : (item.timeRange ? ` | ${item.timeRange}` : "");
+      lines.push(`\n${item.date}${timeInfo} — ${item.prog ? item.prog + " / " : ""}${item.day}:`);
+      (item.entries || []).forEach(e => {
+        const u = e.unit === "lb" ? "lb" : "кг";
+        lines.push(`- ${e.name} [${u}]: ${e.sets}`);
+      });
+    });
+    const text = lines.join("\n");
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => {
+        alert("Історію скопійовано! Можеш вставити її в чат з ШІ.");
+      }).catch(() => fallbackCopy(text));
+    } else {
+      fallbackCopy(text);
+    }
   }
 
+  function fallbackCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.left = "-9999px";
+    document.body.appendChild(ta);
+    ta.select();
+    try {
+      document.execCommand("copy");
+      alert("Історію скопійовано! Можеш вставити її в чат з ШІ.");
+    } catch (e) {
+      prompt("Скопіюй текст вручну:", text);
+    }
+    document.body.removeChild(ta);
+  }
+
+  function formatSetsHtml(setsStr, unit) {
+    const u = unit === "lb" ? " lb" : "";
+    const parts = setsStr.split(",").map(p => p.trim()).filter(Boolean);
+    return parts.map((p, i) => `<span class="history-set-pill">${i + 1}: <b>${p}${u}</b></span>`).join("");
+  }
 
   function parseSetsFromHistory(setsStr) {
     if (!setsStr) return [];
@@ -985,7 +1190,18 @@
     }).filter(Boolean);
   }
 
-  function getRecommendation(exName) {
+  function getRecommendation(exName, currentUnit) {
+    const lower = exName.toLowerCase();
+    // No weight-increase recommendation for inner/outer thigh (already maxed out)
+    if (
+      (lower.includes("внутрішн") || lower.includes("зовнішн")) &&
+      (lower.includes("стегн") || lower.includes("бедр"))
+    ) {
+      return null;
+    }
+
+    const uLabel = getUnitLabel(currentUnit);
+
     for (let i = 0; i < historyLog.length; i++) {
       const item = historyLog[i];
       if (!item.entries) continue;
@@ -999,18 +1215,27 @@
       const minReps = Math.min(...setsAtMaxW.map(s => s.r));
       const allHitTop = sets.every(s => s.w >= maxW && s.r >= 12);
 
-      // Step size: smaller step for dumbbells / isolation, 2.5 kg for heavier barbell compounds
-      const lower = exName.toLowerCase();
-      const isIsolation = lower.includes("мах") || lower.includes("відведен") || lower.includes("біцепс") || lower.includes("тріцепс") || lower.includes("скотт") || lower.includes("французьк") || lower.includes("пек-дек") || lower.includes("метелик") || lower.includes("пуловер") || lower.includes("прес");
-      const step = isIsolation ? 1.25 : 2.5;
+      const isIsolation =
+        lower.includes("мах") ||
+        lower.includes("відведен") ||
+        lower.includes("біцепс") ||
+        lower.includes("тріцепс") ||
+        lower.includes("скотт") ||
+        lower.includes("французьк") ||
+        lower.includes("пек-дек") ||
+        lower.includes("метелик") ||
+        lower.includes("пуловер") ||
+        lower.includes("прес");
+
+      const step = currentUnit === "lb" ? (isIsolation ? 2.5 : 5) : (isIsolation ? 1.25 : 2.5);
 
       if (allHitTop && maxW > 0) {
         const nextW = Math.round((maxW + step) * 100) / 100;
-        return { text: `↑ План: ${nextW} кг × 8–10 (минулого разу: ${maxW}×12+)`, up: true };
+        return { text: `↑ План: ${nextW} ${uLabel} × 8–10 (минулого разу: ${maxW}×12+)`, up: true };
       } else if (minReps >= 8 && minReps < 12) {
-        return { text: `План: ${maxW} кг × ${minReps + 1} (добивай до 12)`, up: false };
+        return { text: `План: ${maxW} ${uLabel} × ${minReps + 1} (добивай до 12)`, up: false };
       } else {
-        return { text: `План: ${maxW} кг × 8–12 (минулого разу: ${sets.map(s => s.w + "×" + s.r).join(", ")})`, up: false };
+        return { text: `План: ${maxW} ${uLabel} × 8–12 (минулого разу: ${sets.map(s => s.w + "×" + s.r).join(", ")})`, up: false };
       }
     }
     return null;
@@ -1030,13 +1255,20 @@
       let html = `
         <div class="history-toolbar">
           <span class="history-count">${deleteMode ? "Натисни на день, щоб видалити:" : `Записів: ${historyLog.length}`}</span>
-          <button class="btn-del-mode ${deleteMode ? "active" : ""}" onclick="toggleDeleteMode()">
-            ${deleteMode ? "Готово" : "Видалити"}
-          </button>
+          <div class="history-toolbar-btns">
+            ${!deleteMode ? `<button class="btn-copy-ai" onclick="copyHistoryForAI()">📋 Для ШІ</button>` : ""}
+            <button class="btn-del-mode ${deleteMode ? "active" : ""}" onclick="toggleDeleteMode()">
+              ${deleteMode ? "Готово" : "Видалити"}
+            </button>
+          </div>
         </div>
       `;
 
       html += historyLog.map((item, idx) => {
+        const metaDate = item.duration
+          ? `${item.date} · ${item.duration}`
+          : item.date;
+
         if (deleteMode) {
           return `
             <div class="history-item-del" onclick="deleteHistoryItem(${idx})">
@@ -1045,7 +1277,7 @@
                 <span>${item.day}</span>
               </div>
               <div class="history-meta">
-                <span>${item.date}</span>
+                <span>${metaDate}</span>
                 <span class="del-tag">✕ Видалити</span>
               </div>
             </div>
@@ -1059,15 +1291,21 @@
                 <span>${item.day}</span>
               </div>
               <div class="history-meta">
-                <span>${item.entries.length} впр. · ${item.date}</span>
+                <span>${item.entries.length} впр. · ${metaDate}</span>
                 <span class="history-arrow">▼</span>
               </div>
             </summary>
             <div class="history-body">
+              ${(item.timeRange || item.duration) ? `
+                <div class="history-time-info">
+                  ⏱ ${item.timeRange ? `Час: <b>${item.timeRange}</b>` : ""}
+                  ${item.duration ? `(${item.duration})` : ""}
+                </div>
+              ` : ""}
               ${item.entries.map(e => `
                 <div class="history-ex-block">
-                  <div class="history-ex-name">${e.name}</div>
-                  <div class="history-sets-list">${formatSetsHtml(e.sets)}</div>
+                  <div class="history-ex-name">${e.name}${e.unit === "lb" ? " (lb)" : ""}</div>
+                  <div class="history-sets-list">${formatSetsHtml(e.sets, e.unit)}</div>
                 </div>
               `).join("")}
             </div>
@@ -1088,6 +1326,9 @@
 
     day.exercises.forEach((ex, exIdx) => {
       const sKey = getStorageKey(day.id, exIdx, ex);
+      const unit = getExUnit(ex);
+      const uLabel = getUnitLabel(unit);
+
       html += `<div class="card">
         <div class="ex-header">`;
 
@@ -1103,22 +1344,23 @@
       }
 
       const displayName = ex.choices ? getSelectedChoice(day.id, exIdx, ex.choices) : ex.name;
-      const rec = getRecommendation(displayName);
+      const rec = getRecommendation(displayName, unit);
       html += `
           <div class="ex-actions">
+            <button class="unit-btn ${unit === "lb" ? "lb" : ""}" title="Перемкнути кг / фунти (lb)" onclick="toggleExUnit(${exIdx})">${uLabel}</button>
             <button class="icon-btn" title="Перейменувати" onclick="renameExercise(${exIdx})">✎</button>
             <button class="icon-btn danger" title="Видалити вправу" onclick="deleteExercise(${exIdx})">✕</button>
           </div>
         </div>
         ${rec ? `<div class="ex-rec ${rec.up ? "up" : ""}">${rec.text}</div>` : ""}
-        <div class="labels-row"><span>#</span><span>Кг</span><span>Повт.</span><span>✓</span></div>`;
+        <div class="labels-row"><span>#</span><span>${uLabel}</span><span>Повт.</span><span>✓</span></div>`;
 
       for (let s = 0; s < ex.sets; s++) {
         const d = getSetData(day.id, sKey, s);
         html += `
           <div class="set-row">
             <div class="set-num">${s + 1}</div>
-            <input type="number" inputmode="decimal" placeholder="кг" value="${d.weight}"
+            <input type="number" inputmode="decimal" placeholder="${uLabel}" value="${d.weight}"
                    onchange="updateSetData('${day.id}', '${sKey}', ${s}, { weight: this.value })" />
             <input type="number" inputmode="numeric" placeholder="повт" value="${d.reps}"
                    onchange="updateSetData('${day.id}', '${sKey}', ${s}, { reps: this.value })" />
@@ -1149,7 +1391,10 @@
     const cur = getSetData(dayId, sKey, setIdx);
     const nextDone = !cur.done;
     updateSetData(dayId, sKey, setIdx, { done: nextDone });
-    if (nextDone) startTimer(180);
+    if (nextDone) {
+      ensureWorkoutTimerStarted();
+      startTimer(180);
+    }
     render();
   }
 
@@ -1168,3 +1413,10 @@
 </script>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Successfully generated updated index.html")
+
